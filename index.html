@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#050608" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" />
+  <title>AWAAMONE — 2036 Global Public Super-App</title>
+  <style>
+    :root {
+      --bg-void: #050608;
+      --bg-glass: rgba(16, 19, 28, 0.95);
+      --border-prism: rgba(100, 255, 218, 0.28);
+      --hyper-violet: #7B2CBF;
+      --iridium-mint: #64FFDA;
+      --titanium: #F1F5F9;
+      --muted: #94A3B8;
+      --danger: #FB7185;
+      --warn: #FBBF24;
+      --emerald: #10B981;
+      --glow: 0 0 26px rgba(123, 44, 191, 0.5), 0 0 12px rgba(100, 255, 218, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: radial-gradient(circle at 12% 8%, rgba(123, 44, 191, 0.28), transparent 42%),
+                  radial-gradient(circle at 88% 92%, rgba(100, 255, 218, 0.16), transparent 48%),
+                  var(--bg-void);
+      color: var(--titanium);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 60px;
+      overscroll-behavior-y: none;
+    }
+    #splash4D {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at center, #140b29 0%, #050608 75%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .holo-ring {
+      width: 82px; height: 82px; border-radius: 22px;
+      border: 2px solid var(--iridium-mint); box-shadow: var(--glow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 800; color: var(--iridium-mint);
+      animation: pulseHolo 1.3s infinite alternate;
+    }
+    @keyframes pulseHolo {
+      0% { transform: scale(0.95); }
+      100% { transform: scale(1.06); box-shadow: 0 0 34px rgba(123, 44, 191, 0.78); }
+    }
+    .container { max-width: 650px; margin: 0 auto; padding: 16px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(100, 255, 218, 0.12); border: 1.5px solid var(--iridium-mint);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: var(--iridium-mint); font-size: 17px;
+    }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: 1.5px; }
+    .brand-sub { font-size: 10px; color: var(--muted); }
+    .sos-top-btn {
+      padding: 8px 13px; border-radius: 12px; background: rgba(251, 113, 133, 0.22);
+      border: 1.5px solid var(--danger); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .lang-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+    .lang-btn {
+      padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.04); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active { border-color: var(--hyper-violet); background: rgba(123, 44, 191, 0.35); color: #fff; }
+    .nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 16px; }
+    .nav-tab {
+      padding: 10px 4px; border-radius: 14px; background: var(--bg-glass);
+      border: 1px solid rgba(255,255,255,0.12); color: var(--muted);
+      font-size: 11px; font-weight: 700; text-align: center; cursor: pointer; transition: 0.2s; user-select: none;
+    }
+    .nav-tab.active { border-color: var(--iridium-mint); color: var(--iridium-mint); background: rgba(100, 255, 218, 0.14); }
+    .nav-tab.sos-tab.active { border-color: var(--danger); color: var(--danger); background: rgba(251, 113, 133, 0.15); }
+    .nav-tab.med-flagship {
+      grid-column: span 3; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px; border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(100, 255, 218, 0.08));
+      color: #6EE7B7; font-size: 12.5px;
+    }
+    .nav-tab.med-flagship.active { border-color: var(--iridium-mint); background: rgba(16, 185, 129, 0.32); color: #fff; }
+    .nav-icon { font-size: 18px; display: block; margin-bottom: 3px; }
+    .module-section { display: none; }
+    .module-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .glass-card {
+      background: var(--bg-glass); border: 1px solid var(--border-prism);
+      border-radius: 20px; padding: 18px; box-shadow: 0 12px 35px rgba(0,0,0,0.65);
+    }
+    .card-title { font-size: 19px; font-weight: 800; color: var(--iridium-mint); margin-bottom: 6px; }
+    .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .field-group { margin-bottom: 12px; }
+    .input-label { font-size: 13px; font-weight: 700; margin-bottom: 5px; display: block; color: #E2E8F0; }
+    input, textarea, select {
+      width: 100%; border-radius: 12px; padding: 12px;
+      background: rgba(5, 6, 8, 0.9); border: 1px solid rgba(255,255,255,0.18);
+      color: #fff; font-size: 14px; outline: none; transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--iridium-mint); }
+    textarea { height: 85px; resize: none; }
+    .chips-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .chip {
+      padding: 7px 12px; border-radius: 10px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(100,255,218,0.22); color: var(--titanium); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary {
+      width: 100%; padding: 13px; border-radius: 13px; border: none;
+      background: linear-gradient(135deg, #7B2CBF, #5A189A); color: #fff;
+      font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+    .btn-emerald {
+      width: 100%; padding: 13px; border-radius: 13px; border: none;
+      background: linear-gradient(135deg, #10B981, #047857); color: #fff;
+      font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px;
+    }
+    .btn-danger-sos {
+      width: 100%; padding: 15px; border-radius: 15px; border: none;
+      background: linear-gradient(135deg, #E11D48, #9F1239); color: #fff;
+      font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px;
+    }
+    .btn-mint {
+      width: 100%; padding: 13px; border-radius: 13px; border: 1px solid var(--iridium-mint);
+      background: rgba(100, 255, 218, 0.14); color: var(--iridium-mint);
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; text-decoration: none;
+    }
+    .btn-secondary {
+      width: 100%; padding: 11px; border-radius: 13px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.18);
+      color: var(--titanium); font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px;
+    }
+    .listening-pulse { border-color: var(--danger) !important; background: rgba(251, 113, 133, 0.22) !important; color: #fff !important; }
+    .result-box { display: none; margin-top: 16px; padding: 15px; border-radius: 15px; background: rgba(100, 255, 218, 0.06); border: 1px solid var(--iridium-mint); }
+    .ai-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .speak-out-btn { background: rgba(100,255,218,0.15); border: 1px solid var(--iridium-mint); color: var(--iridium-mint); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .voice-dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .voice-card-btn { padding: 15px 10px; border-radius: 16px; border: 1.5px solid var(--iridium-mint); background: rgba(100,255,218,0.08); color: #fff; text-align: center; cursor: pointer; }
+    .voice-card-btn.other { border-color: var(--hyper-violet); background: rgba(123,44,191,0.18); }
+    .live-bubble { padding: 14px; border-radius: 14px; background: rgba(5,6,8,0.85); border: 1px solid rgba(255,255,255,0.15); margin-top: 12px; }
+    .help-item { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .call-pill { padding: 8px 14px; border-radius: 10px; background: rgba(100,255,218,0.16); border: 1px solid var(--iridium-mint); color: var(--iridium-mint); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    #cvPreviewBox { display: none; margin-top: 18px; background: #fff; color: #0f172a; padding: 20px; border-radius: 12px; }
+    .cv-head { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 12px; }
+    .cv-name { font-size: 20px; font-weight: 800; text-transform: uppercase; }
+    .cv-role { font-size: 14px; font-weight: 700; color: #5A189A; }
+    .cv-meta { font-size: 12px; color: #334155; }
+    .cv-sec-title { font-size: 13px; font-weight: 800; text-transform: uppercase; margin-top: 12px; margin-bottom: 4px; border-bottom: 1px solid #cbd5e1; }
+    .cv-body-text { font-size: 13px; white-space: pre-line; }
+    #qrCardPreview { display: none; margin-top: 18px; padding: 20px; border-radius: 18px; background: linear-gradient(135deg, #140b29, #0a192f); border: 1.5px solid var(--iridium-mint); text-align: center; }
+    #qrImage { width: 175px; height: 175px; border-radius: 12px; background: #fff; padding: 8px; margin: 12px auto; display: block; }
+    .vault-item { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .badge-safe { background: rgba(100,255,218,0.15); color: var(--iridium-mint); padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .badge-warn { background: rgba(251,191,36,0.18); color: var(--warn); padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .badge-danger { background: rgba(251,113,133,0.2); color: var(--danger); padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .del-btn { background: none; border: none; color: var(--danger); font-size: 16px; cursor: pointer; margin-left: 8px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .stat-box { background: rgba(5,6,8,0.7); padding: 10px; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+    .stat-val { font-size: 16px; font-weight: 800; color: var(--iridium-mint); }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .med-card { padding: 12px; border-radius: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); margin-top: 10px; }
+    @media print { body * { visibility: hidden; } #cvPreviewBox, #cvPreviewBox * { visibility: visible; } #cvPreviewBox { position: absolute; left: 0; top: 0; width: 100%; } }
+  </style>
+</head>
+<body>
+
+  <div id="splash4D">
+    <div class="holo-ring">A1</div>
+    <p style="margin-top:14px; font-weight:800; letter-spacing:2px; color:#64FFDA;">AWAAMONE 2036</p>
+  </div>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="brand-left">
+        <div class="logo-badge">A1</div>
+        <div>
+          <div class="brand-title">AWAAMONE</div>
+          <div class="brand-sub">2036 GLOBAL PUBLIC SUPER-APP</div>
+        </div>
+      </div>
+      <button class="sos-top-btn" onclick="openSOSTab()">🆘 SOS HELP</button>
+    </div>
+
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
+      <button class="lang-btn" onclick="setLang('ar', this)">العربية</button>
+    </div>
+
+    <!-- 10 MODULES GRID -->
+    <div class="nav-grid">
+      <div class="nav-tab active" id="tab-trans" onclick="switchTab('trans', this)">
+        <span class="nav-icon">🌍</span><span id="nav-8">Live Voice</span>
+      </div>
+      <div class="nav-tab sos-tab" id="tab-sos" onclick="switchTab('sos', this)">
+        <span class="nav-icon">🆘</span><span id="nav-9">SOS & Legal</span>
+      </div>
+      <div class="nav-tab" id="tab-saathi" onclick="switchTab('saathi', this)">
+        <span class="nav-icon">🤝</span><span id="nav-1">Saathi AI</span>
+      </div>
+      <div class="nav-tab" id="tab-cv" onclick="switchTab('cv', this)">
+        <span class="nav-icon">📄</span><span id="nav-2">CV Maker</span>
+      </div>
+      <div class="nav-tab" id="tab-qr" onclick="switchTab('qr', this)">
+        <span class="nav-icon">🪪</span><span id="nav-3">QR & UPI</span>
+      </div>
+      <div class="nav-tab" id="tab-vault" onclick="switchTab('vault', this)">
+        <span class="nav-icon">🛡️</span><span id="nav-4">Doc Vault</span>
+      </div>
+      <div class="nav-tab" id="tab-kb" onclick="switchTab('kb', this)">
+        <span class="nav-icon">🖼️</span><span id="nav-5">KB Reducer</span>
+      </div>
+      <div class="nav-tab" id="tab-wealth" onclick="switchTab('wealth', this)">
+        <span class="nav-icon">💰</span><span id="nav-6">Salary Plan</span>
+      </div>
+      <div class="nav-tab" id="tab-letter" onclick="switchTab('letter', this)">
+        <span class="nav-icon">✍️</span><span id="nav-7">Letter AI</span>
+      </div>
+      <div class="nav-tab med-flagship" id="tab-med" onclick="switchTab('med', this)">
+        <span style="font-size:18px;">💊</span><span id="nav-10">Sasti & Asli Dawai AI (Generic Medicine Finder)</span>
+      </div>
+    </div>
+
+    <!-- 1. LIVE TWO-WAY VOICE TRANSLATOR -->
+    <div id="mod-trans" class="module-section active">
+      <div class="glass-card">
+        <div class="card-title">🌍 2036 Live Two-Way Voice Bridge</div>
+        <div class="card-desc">Speak in Hindi—the app speaks Arabic or English aloud for the other person. Let them speak—the app translates it into Hindi for you!</div>
+
+        <div class="field-group">
+ <label class="input-label" id="lblTargetLang">Target Language:</label>
+  
+          
+          <select id="targetBridgeLang">
+            <option value="ar">🇸🇦 Arabic (अरबी — Saudi / UAE / Gulf)</option>
+            <option value="en">🇺🇸 English (अंग्रेज़ी — International)</option>
+          </select>
+        </div>
+
+        <div class="voice-dual-grid">
+          <button class="voice-card-btn" id="btnSpeakMe" onclick="liveTwoWayBridge('me')">
+            <div style="font-size:26px;">🎙️</div>
+            <div style="font-weight:800; font-size:13px; margin-top:4px;">मैं बोलूँगा (Hindi)</div>
+            <div style="font-size:11px; color:#64FFDA;">हिंदी ➔ अरबी/इंग्लिश बोलेगा</div>
+          </button>
+          <button class="voice-card-btn other" id="btnSpeakOther" onclick="liveTwoWayBridge('other')">
+            <div style="font-size:26px;">🗣️</div>
+            <div style="font-weight:800; font-size:13px; margin-top:4px;">सामने वाला बोलेगा</div>
+            <div style="font-size:11px; color:#E2E8F0;">अरबी/इंग्लिश ➔ हिंदी समझाएगा</div>
+          </button>
+        </div>
+
+        <div class="field-group">
+          <input type="text" id="manualTransInput" placeholder="या यहाँ कुछ भी लिखें (हिंदी, अरबी या इंग्लिश)..." />
+          <button class="btn-primary" onclick="translateManualText()">⚡ Instant Translate & Speak</button>
+        </div>
+
+        <div id="liveBridgeBox" class="live-bubble" style="display:none;">
+          <div style="font-size:11px; color:#94A3B8;">Heard:</div>
+          <div id="bridgeHeardText" style="font-size:14px; color:#fff; margin-bottom:8px;"></div>
+          <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; font-weight:800; color:#64FFDA;">TRANSLATED OUTPUT:</span>
+              <button class="speak-out-btn" onclick="replayBridgeAudio()">🔊 Speak Again</button>
+            </div>
+            <div id="bridgeOutText" style="font-size:19px; font-weight:800; color:#64FFDA; margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+ <label class="input-label" id="lblQuickPhrases">⚡ 1-Tap Emergency & Work Phrases (Works Offline):</label>
+<div class="chips-grid">
+  <button class="chip" id="ph-sal" onclick="showPhrase('salary')">💰 Need Salary</button>
+  <button class="chip" id="ph-hos" onclick="showPhrase('hospital')">🏥 Hospital / Pain</button>
+  <button class="chip" id="ph-pol" onclick="showPhrase('police')">🛡️ Lost Iqama / ID</button>
+  <button class="chip" id="ph-wrk" onclick="showPhrase('work')">🔧 Work Completed</button>
+  <button class="chip" id="ph-shp" onclick="showPhrase('shop')">🛒 Price / Discount</button>
+</div>
+
+ 
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SMART COUNTRY-AWARE SOS & GLOBAL HELPLINES -->
+    <div id="mod-sos" class="module-section">
+      <div class="glass-card" style="border-color: rgba(251, 113, 133, 0.45);">
+        <div class="card-title" style="color: #FB7185;">🆘 Global GPS SOS & Country Helplines</div>
+        <div class="card-desc">1-Tap Live GPS Location to family + Auto-updated Police, Ambulance & Embassy numbers for your country.</div>
+
+        <div class="field-group">
+          <label class="input-label">Family WhatsApp Number (With Country Code):</label>
+          <input type="tel" id="sosFamilyPhone" placeholder="e.g. +919876543210 or +966501234567" oninput="saveSOSPhone()" />
+        </div>
+
+        <button class="btn-danger-sos" onclick="triggerLiveGPS_SOS()">🚨 SEND LIVE GPS LOCATION ON WHATSAPP</button>
+        <div id="sosStatusText" style="font-size:12px; color:#FBBF24; margin-top:8px; text-align:center;"></div>
+
+        <div style="margin-top:18px; border-top:1px solid rgba(255,255,255,0.12); padding-top:14px;">
+          <label class="input-label" style="color:#64FFDA;">🌍 Select Your Current Country (अपना देश चुनें):</label>
+          <select id="sosCountrySelect" onchange="updateCountryHelplines()" style="margin-bottom:10px; border-color:#64FFDA;">
+            <option value="KSA">🇸🇦 Saudi Arabia (सऊदी अरब)</option>
+            <option value="IND">🇮🇳 India (भारत)</option>
+            <option value="UAE">🇦🇪 UAE / Dubai (दुबई / यूएई)</option>
+            <option value="QAT">🇶🇦 Qatar (क़तर)</option>
+            <option value="KWT">🇰🇼 Kuwait (कुवैत)</option>
+            <option value="GLOBAL">🌐 Other Country (International 112)</option>
+          </select>
+
+          <div id="dynamicHelplineList"></div>
+        </div>
+      </div>
+    </div>
+    <!-- 3. SAATHI AI -->
+    <div id="mod-saathi" class="module-section">
+      <div class="glass-card">
+        <div class="card-title">🤝 <span id="t-title">Tumhara Saathi — AI Guide</span></div>
+        <div class="card-desc" id="t-desc">Ask about business, salary saving, or legal safety—type or speak.</div>
+
+        <div class="chips-grid">
+          <button class="chip" onclick="quickAsk('business')" id="c-biz">💡 Zero-Debt Business</button>
+          <button class="chip" onclick="quickAsk('salary')" id="c-sal">💰 Save Salary</button>
+          <button class="chip" onclick="quickAsk('legal')" id="c-leg">⚖️ Legal Safety</button>
+          <button class="chip" onclick="quickAsk('job')" id="c-job">🚀 Better Job</button>
+          <button class="chip" onclick="quickAsk('passport')">🛂 Passport / Iqama Help</button>
+        </div>
+
+        <textarea id="userQuery" placeholder="Type your problem or tap Speak button below..."></textarea>
+        <button class="btn-primary" onclick="generateGuidance()">⚡ <span id="t-btn-ask">Get Instant Guidance</span></button>
+        <button class="btn-secondary" id="micBtn" onclick="startVoiceInput('userQuery', generateGuidance)">🎙️ <span id="t-btn-mic">Speak Question (Voice AI)</span></button>
+
+        <div id="aiOutputBox" class="result-box">
+          <div class="ai-header">
+            <span style="font-size:12px; font-weight:800; color:#64FFDA;">✨ A1 HONEST GUIDANCE</span>
+            <button class="speak-out-btn" onclick="readAloud('aiAnswerText', currentLang)">🔊 Listen / सुनें</button>
+          </div>
+          <div id="aiAnswerText" style="font-size:14px; white-space:pre-line;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. CV MAKER -->
+    <div id="mod-cv" class="module-section">
+      <div class="glass-card">
+        <div class="card-title">📄 Global Pro CV Maker</div>
+        <div class="card-desc">Create an international resume in 30 seconds and save as PDF—100% Free.</div>
+
+        <div class="field-group">
+          <label class="input-label">Full Name</label>
+          <input type="text" id="cvName" placeholder="e.g. Usman Husain" oninput="saveDraft()" />
+        </div>
+        <div class="field-group">
+          <label class="input-label">Job Title / Trade</label>
+          <input type="text" id="cvRole" placeholder="e.g. Heavy Driver / Electrician / Sales" oninput="saveDraft()" />
+        </div>
+        <div class="field-group">
+          <label class="input-label">Phone / WhatsApp & City</label>
+          <input type="text" id="cvPhone" placeholder="e.g. +966 50 XXX XXXX • Jeddah" oninput="saveDraft()" />
+        </div>
+        <div class="field-group">
+          <label class="input-label">Work Experience & Years</label>
+          <textarea id="cvExp" placeholder="e.g. 5 Years experience in Jeddah & Sitapur. Honest, punctual." oninput="saveDraft()"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="input-label">Key Skills & Languages</label>
+          <input type="text" id="cvSkills" placeholder="e.g. Hindi, English, Basic Arabic, Safety Rules" oninput="saveDraft()" />
+        </div>
+
+        <button class="btn-primary" onclick="buildCV()">✨ Generate Pro Resume</button>
+
+        <div id="cvPreviewBox">
+          <div class="cv-head">
+            <div class="cv-name" id="outName">YOUR NAME</div>
+            <div class="cv-role" id="outRole">JOB TITLE</div>
+            <div class="cv-meta" id="outPhone">PHONE • LOCATION</div>
+          </div>
+          <div class="cv-sec-title">PROFESSIONAL SUMMARY & EXPERIENCE</div>
+          <div class="cv-body-text" id="outExp"></div>
+          <div class="cv-sec-title">KEY SKILLS & LANGUAGES</div>
+          <div class="cv-body-text" id="outSkills"></div>
+          <button class="btn-mint" style="color:#0f172a; border-color:#0f172a; background:#e2e8f0; margin-top:16px;" onclick="window.print()">🖨️ Save as PDF / Print CV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. QR & UPI CARD -->
+    <div id="mod-qr" class="module-section">
+      <div class="glass-card">
+        <div class="card-title">🪪 Digital ID & UPI Payment QR</div>
+        <div class="card-desc">Create a scannable Contact Card OR a free UPI Payment QR to accept money directly.</div>
+
+        <div class="field-group">
+          <label class="input-label">QR Mode</label>
+          <select id="qrMode" onchange="toggleQRFields()">
+            <option value="contact">📇 Digital Business / Worker ID Card</option>
+            <option value="upi">💸 UPI Payment QR (Accept Money Free)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="input-label">Your Name / Shop Name</label>
+          <input type="text" id="qrName" placeholder="e.g. Usman Electrical Works" />
+        </div>
+        <div class="field-group" id="qrWorkGroup">
+          <label class="input-label">Service / Trade</label>
+          <input type="text" id="qrWork" placeholder="e.g. AC Repair & Home Wiring" />
+        </div>
+        <div class="field-group" id="qrPhoneGroup">
+          <label class="input-label">Mobile / WhatsApp Number</label>
+          <input type="tel" id="qrPhone" placeholder="e.g. +966501234567" />
+        </div>
+        <div class="field-group" id="qrUpiGroup" style="display:none;">
+          <label class="input-label">Your UPI ID (e.g. name@oksbi)</label>
+          <input type="text" id="qrUpiId" placeholder="e.g. usman@oksbi" />
+        </div>
+
+        <button class="btn-primary" onclick="generateQRCard()">⚡ Create Live Scannable QR</button>
+
+        <div id="qrCardPreview">
+          <div id="qrBadgeTop" style="font-size:11px; color:#64FFDA; letter-spacing:1.5px; font-weight:800;">AWAAMONE VERIFIED QR</div>
+          <h3 id="cardShowName" style="font-size:20px; margin-top:6px; color:#fff;"></h3>
+          <p id="cardShowWork" style="font-size:13px; color:#94A3B8;"></p>
+          <img id="qrImage" alt="Scan QR" onerror="this.style.display='none'" />
+          <p id="cardShowPhone" style="font-size:15px; font-weight:700; color:#64FFDA;"></p>
+        </div>
+      </div>
+    </div>
+    <!-- 6. DOC & VISA VAULT -->
+    <div id="mod-vault" class="module-section">
+      <div class="glass-card">
+        <div class="card-title">🛡️ Doc & Visa Expiry Vault</div>
+        <div class="card-desc">100% Private on your phone. Track Iqama, Passport & Visa expiry dates automatically.</div>
+
+        <div class="field-group">
+          <label class="input-label">Document Type</label>
+          <select id="docType">
+            <option value="Iqama / Resident ID">Iqama / Resident ID</option>
+            <option value="Passport">Passport</option>
+            <option value="Work Visa / Contract">Work Visa / Contract</option>
+            <option value="Driving License">Driving License</option>
+            <option value="Health Insurance">Health Insurance</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="input-label">Document Number (Optional)</label>
+          <input type="text" id="docNum" placeholder="e.g. 245XXXXXXX" />
+        </div>
+        <div class="field-group">
+          <label class="input-label">Expiry Date</label>
+          <input type="date" id="docExpiry" />
+        </div>
+
+        <button class="btn-primary" onclick="addVaultDoc()">🔒 Save in Private Phone Vault</button>
+        <button class="btn-secondary" onclick="exportBackup()">💾 Download Safe Backup File</button>
+        <div id="vaultList" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <!-- 7. SMART KB REDUCER -->
+    <div id="mod-kb" class="module-section">
+      <div class="glass-card">
+        <div class="card-title">🖼️ Smart KB Photo Reducer</div>
+        <div class="card-desc">Compress any large photo or document under 100KB offline for visa & govt forms.</div>
+
+        <div class="field-group">
+          <label class="input-label">Select Photo / Document</label>
+          <input type="file" id="kbInput" accept="image/*" onchange="processKBImage()" />
+        </div>
+        <div class="field-group">
+          <label class="input-label">Target Quality</label>
+          <select id="kbQuality" onchange="processKBImage()">
+            <option value="0.45">Ultra Light (~40KB - 80KB for Govt Forms)</option>
+            <option value="0.65" selected>Balanced (~90KB - 160KB Clear Text)</option>
+            <option value="0.80">High Clarity (~180KB - 300KB)</option>
+          </select>
+        </div>
+
+        <div id="kbResultBox" class="result-box" style="text-align:center;">
+          <div id="kbStats" style="font-size:13px; font-weight:700; color:#64FFDA;"></div>
+          <img id="kbPreviewImg" style="max-width:100%; max-height:180px; border-radius:10px; margin:10px auto; display:block;" alt="Preview" />
+          <a id="kbDownloadLink" class="btn-mint" download="A1_Compressed_Doc.jpg">⬇️ Download Compressed Photo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. WEALTH & SALARY PLANNER -->
+    <div id="mod-wealth" class="module-section">
+      <div class="glass-card">
+        <div class="card-title">💰 Wealth & Salary Planner</div>
+        <div class="card-desc">Smart 50-30-20 budget split & quick Gulf-to-Home remittance estimator.</div>
+
+        <div class="field-group">
+          <label class="input-label">Monthly Salary Amount</label>
+          <input type="number" id="salAmount" placeholder="e.g. 2500" oninput="calcSalary()" />
+        </div>
+        <div class="field-group">
+          <label class="input-label">Currency & Home Conversion</label>
+          <select id="salPair" onchange="calcSalary()">
+            <option value="SAR_INR|22.5">SAR (Saudi Riyal) ➔ INR (Indian Rupee)</option>
+            <option value="AED_INR|23.0">AED (UAE Dirham) ➔ INR (Indian Rupee)</option>
+            <option value="SAR_PKR|74.0">SAR (Saudi Riyal) ➔ PKR (Pakistani Rupee)</option>
+            <option value="SAR_BDT|31.8">SAR (Saudi Riyal) ➔ BDT (Bangladeshi Taka)</option>
+            <option value="INR_INR|1">INR (Indian Rupee) Budget Only</option>
+          </select>
+        </div>
+
+        <div id="salaryResultBox" class="result-box">
+          <div style="font-size:13px; font-weight:800; color:#64FFDA; margin-bottom:6px;">📊 SMART 50-30-20 MONTHLY PLAN:</div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="valNeeds">0</div>
+              <div class="stat-lbl">50% Needs/Food</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="valHome">0</div>
+              <div class="stat-lbl">30% Family/Home</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="valSave">0</div>
+              <div class="stat-lbl">20% Locked Save</div>
+            </div>
+          </div>
+          <div id="remitEstimate" style="margin-top:12px; font-size:14px; font-weight:700; color:#fff; text-align:center;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. OFFICIAL LETTER AI -->
+    <div id="mod-letter" class="module-section">
+      <div class="glass-card">
+        <div class="card-title">✍️ Official Letter & Application AI</div>
+        <div class="card-desc">Generate formal applications for Leave, Salary Release, or Resignation in 1 click—ready to copy or send on WhatsApp.</div>
+
+        <div class="field-group">
+          <label class="input-label">Select Letter Type</label>
+          <select id="letterType">
+            <option value="leave">Annual / Emergency Leave Application</option>
+            <option value="salary">Pending Salary Request Letter</option>
+            <option value="resign">Professional Resignation Letter</option>
+            <option value="noc">NOC / Experience Certificate Request</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="input-label">Your Name & ID / Trade</label>
+          <input type="text" id="letterName" placeholder="e.g. Usman Husain (Technician)" />
+        </div>
+        <div class="field-group">
+          <label class="input-label">Company / Manager Name</label>
+          <input type="text" id="letterCompany" placeholder="e.g. Al-Noor Contracting Co." />
+        </div>
+
+        <button class="btn-primary" onclick="generateLetter()">✍️ Generate Official Letter</button>
+
+        <div id="letterResultBox" class="result-box">
+          <div class="ai-header">
+            <span style="font-size:12px; font-weight:800; color:#64FFDA;">📄 READY TO SEND</span>
+            <button class="speak-out-btn" onclick="copyLetter()">📋 Copy Text</button>
+          </div>
+          <div id="letterOutputText" style="font-size:13px; white-space:pre-line; background:rgba(5,6,8,0.6); padding:12px; border-radius:10px;"></div>
+          <a id="waLetterBtn" class="btn-mint" target="_blank">📲 Send on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. SASTI & ASLI DAWAI AI (GENERIC MEDICINE & AUTHENTICITY FINDER) -->
+    <div id="mod-med" class="module-section">
+      <div class="glass-card" style="border-color: rgba(16, 185, 129, 0.5);">
+        <div class="card-title" style="color: #6EE7B7;">💊 Sasti & Asli Dawai AI (Generic Finder)</div>
+        <div class="card-desc">महंगी दवाई का असली फ़ॉर्मूला (Salt), सस्ती जन औषधि / जेनेरिक दवाई और असली-नक़ली की पहचान एक क्लिक में जानें।</div>
+
+        <div class="chips-grid">
+          <button class="chip" onclick="quickMed('augmentin')">🦠 Augmentin / एंटीबायोटिक</button>
+          <button class="chip" onclick="quickMed('pan')">🔥 Pan-D / गैस-एसिडिटी</button>
+          <button class="chip" onclick="quickMed('dolo')">🤒 Dolo 650 / बुखार-दर्द</button>
+          <button class="chip" onclick="quickMed('azithral')">🤧 Azithral / गला-खांसी</button>
+          <button class="chip" onclick="quickMed('glycomet')">🩸 शुगर (Metformin)</button>
+          <button class="chip" onclick="quickMed('telma')">❤️ बीपी (Telmisartan)</button>
+        </div>
+
+        <div class="field-group">
+          <label class="input-label">डॉक्टर के पर्चे की दवाई का नाम लिखें या बोलें:</label>
+          <input type="text" id="medSearchInput" placeholder="जैसे: Pan-D, Augmentin, Dolo, Calpol, Pantop..." />
+          <button class="btn-emerald" onclick="searchGenericMed()">🔍 सस्ती जेनेरिक दवाई और फ़ॉर्मूला खोजें</button>
+          <button class="btn-secondary" id="medMicBtn" onclick="startMedVoice()">🎙️ दवाई का नाम बोलकर खोजें</button>
+        </div>
+
+        <div id="medResultBox" class="result-box" style="border-color: #10B981;">
+          <div class="ai-header">
+            <span style="font-size:12px; font-weight:800; color:#6EE7B7;">💊 GENERIC SALT & SAVINGS REPORT</span>
+            <button class="speak-out-btn" onclick="readAloud('medOutputText', 'hi')">🔊 सुनें</button>
+          </div>
+          <div id="medOutputText" style="font-size:13.5px; white-space:pre-line;"></div>
+          <a id="medLiveWebBtn" class="btn-mint" target="_blank" style="margin-top:12px;">🌐 Google पर लाइव साल्ट व जन औषधि रेट देखें</a>
+        </div>
+
+        <div class="med-card">
+          <div style="font-weight:800; font-size:13px; color:#6EE7B7; margin-bottom:4px;">🛡️ नक़ली दवाई से बचने के 3 पक्के नियम:</div>
+          <div style="font-size:12px; color:#E2E8F0; line-height:1.5;">
+            1. <strong>भारत (India):</strong> पत्ते पर छपा <strong>QR Code</strong> स्कैन करें और हमेशा <strong>प्रधानमंत्री जन औषधि केंद्र</strong> या पक्के बिल वाली दुकान से ही दवाई लें।<br/>
+            2. <strong>सऊदी अरब (KSA):</strong> दवाई के डिब्बे पर <strong>SFDA (रसद / Tameni)</strong> बारकोड चेक करें—सऊदी में हर असली दवाई पर सरकारी ट्रैक-कोड होता है।<br/>
+            3. <strong>फ़ॉर्मूला मिलाएं:</strong> दवाई बदलते समय फ़ार्मासिस्ट को <strong>Generic Salt Name</strong> और <strong>mg ताकत</strong> ज़रूर दिखाएं।
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP FOOTER: VERIFIED FOUNDER, ADDRESS & PRIVACY -->
+    <div style="margin-top:24px; padding:16px; border-radius:16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); text-align:center; font-size:11.5px; color:#94A3B8;">
+      <div style="font-weight:800; color:#64FFDA; letter-spacing:1px; margin-bottom:6px;">AWAAMONE — GLOBAL PUBLIC UTILITY INITIATIVE</div>
+      <div>Founder & Public Service Creator: <strong style="color:#fff;">Usman Husain</strong></div>
+      <div style="margin-top:4px;">📍 Current Base: <strong>Al-Rehab, Jeddah, Saudi Arabia</strong></div>
+      <div style="margin-top:2px;">🏡 Home Roots: <strong>Sitapur, Uttar Pradesh, India</strong></div>
+      <div style="margin-top:6px;">✉️ Official Support Email: <a href="mailto:awaamone.help@gmail.com" style="color:#64FFDA; text-decoration:none; font-weight:700;">awaamone.help@gmail.com</a></div>
+      <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08); font-size:10.5px; line-height:1.4; color:#64748B;">
+        🔒 <strong>100% Zero-Server Privacy Policy:</strong> All documents, CVs, IDs, and photos stay strictly inside your own phone's local storage. AWAAMONE never collects, uploads, or sells your personal data.
+      </div>
+    </div>
+  </div>
+  <script>
+  const AWAAMONE_GEMINI_KEY = "";
+    function generateA1Icon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 128; c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#050608';
+        ctx.fillRect(0, 0, 128, 128);
+        ctx.strokeStyle = '#64FFDA';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(8, 8, 112, 112);
+        ctx.fillStyle = '#64FFDA';
+        ctx.font = 'bold 56px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('A1', 64, 68);
+        const fav = document.getElementById('dynamicFavicon');
+        if (fav) fav.href = c.toDataURL('image/png');
+      } catch (e) {}
+    }
+
+    window.addEventListener('load', () => {
+      generateA1Icon();
+      setTimeout(() => {
+        const s = document.getElementById('splash4D');
+        if (s) {
+          s.style.opacity = '0';
+          setTimeout(() => s.style.display = 'none', 400);
+        }
+      }, 600);
+      loadDraft();
+      renderVault();
+      const savedCountry = localStorage.getItem('a1_country');
+      if (savedCountry) document.getElementById('sosCountrySelect').value = savedCountry;
+      updateCountryHelplines();
+      const savedSOS = localStorage.getItem('a1_sos_phone');
+      if (savedSOS) document.getElementById('sosFamilyPhone').value = savedSOS;
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }setLang('en', document.querySelector('.lang-btn.active'));
+
+    });
+
+    function switchTab(mod, el) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.module-section').forEach(s => s.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.getElementById('mod-' + mod).classList.add('active');
+    }
+
+    function openSOSTab() {
+      switchTab('sos', document.getElementById('tab-sos'));
+    }
+
+    let currentLang = 'en';
+    const uiText = {
+      en: {
+        dir: 'ltr', nav8: 'Live Voice', nav9: 'SOS & Legal', nav1: 'Saathi AI', nav2: 'CV Maker', nav3: 'QR & UPI', nav4: 'Doc Vault', nav5: 'KB Reducer', nav6: 'Salary Plan', nav7: 'Letter AI',
+        nav10: '💊 Generic Medicine & Authenticity AI',
+        title: 'Tumhara Saathi — AI Guide', desc: 'Ask about business, salary saving, or legal safety—type or speak.',
+        biz: '💡 Zero-Debt Business', sal: '💰 Save Salary', leg: '⚖️ Legal Safety', job: '🚀 Better Job',
+        ask: 'Get Instant Guidance', mic: 'Speak Question (Voice AI)',
+        cards: {
+          'mod-trans': ['🌍 2036 Live Two-Way Voice Bridge', 'Speak in your language—the app speaks Arabic or English aloud for the other person, and translates their reply back to you!'],
+          'mod-sos': ['🆘 Global GPS SOS & Country Helplines', '1-Tap Live GPS Location to family + Auto-updated Police, Ambulance & Embassy numbers for your country.'],
+          'mod-cv': ['📄 Global Pro CV Maker', 'Create an international resume in 30 seconds and save as PDF—100% Free.'],
+          'mod-qr': ['🪪 Digital ID & UPI Payment QR', 'Create a scannable Contact Card OR a free UPI Payment QR to accept money directly.'],
+          'mod-vault': ['🛡️ Doc & Visa Expiry Vault', '100% Private on your phone. Track Iqama, Passport & Visa expiry dates automatically.'],
+          'mod-kb': ['🖼️ Smart KB Photo Reducer', 'Compress any large photo or document under 100KB offline for visa & govt forms.'],
+          'mod-wealth': ['💰 Wealth & Salary Planner', 'Smart 50-30-20 budget split & quick Gulf-to-Home remittance estimator.'],
+          'mod-letter': ['✍️ Official Letter & Application AI', 'Generate formal applications for Leave, Salary Release, or Resignation in 1 click—ready to copy or send on WhatsApp.'],
+          'mod-med': ['💊 Generic Medicine & Authenticity Finder', 'Find the exact salt formula, low-cost generic alternative, and verify medicine authenticity in 1 click.']
+        },
+        extra: {
+          btnSpeakMeTitle: '🎙️ I Will Speak', btnSpeakMeSub: 'Speaks Arabic / English aloud',
+          btnSpeakOtherTitle: '🗣️ Other Person Speaks', btnSpeakOtherSub: 'Translates reply to you',
+          manualPh: 'Or type anything here in English, Hindi, or Arabic...',
+          medPh: 'Type medicine name (e.g. Pan-D, Augmentin, Dolo)...',
+          medMic: '🎙️ Speak Medicine Name'
+        }
+      },
+      hi: {
+        dir: 'ltr', nav8: 'लाइव दुभाषिया', nav9: 'SOS मदद', nav1: 'साथी AI', nav2: 'CV मेकर', nav3: 'QR और UPI', nav4: 'डॉक वॉल्ट', nav5: 'KB कम करें', nav6: 'सैलरी प्लान', nav7: 'लेटर AI',
+        nav10: '💊 सस्ती और असली दवाई AI (जेनेरिक खोजक)',
+        title: 'तुम्हारा साथी — सच्चा AI मार्गदर्शक', desc: 'बिज़नेस, सैलरी बचत या कानूनी सुरक्षा पर लिखें या बोलकर पूछें।',
+        biz: '💡 बिना कर्ज़ बिज़नेस', sal: '💰 सैलरी बचत', leg: '⚖️ कानूनी सुरक्षा', job: '🚀 बेहतर नौकरी',
+        ask: 'तुरंत सही सलाह पाएं', mic: 'बोलकर सवाल पूछें (Voice AI)',
+        cards: {
+          'mod-trans': ['🌍 2036 लाइव दो-तरफ़ा वॉइस दुभाषिया', 'आप हिंदी में बोलें—ऐप सामने वाले को अरबी या इंग्लिश में बोलकर समझाएगा, और उनकी बात आपको हिंदी में बताएगा!'],
+          'mod-sos': ['🆘 लाइव GPS SOS और देश के हेल्पलाइन नंबर', 'एक बटन में परिवार को लाइव लोकेशन भेजें + अपने देश की पुलिस, एम्बुलेंस और दूतावास को सीधे कॉल करें।'],
+          'mod-cv': ['📄 ग्लोबल प्रो CV / बायोडाटा मेकर', '30 सेकंड में इंटरनेशनल बायोडाटा बनाएं और मुफ़्त में PDF सेव करें।'],
+          'mod-qr': ['🪪 डिजिटल आईडी और UPI पेमेंट QR', 'अपना डिजिटल विज़िटिंग कार्ड या बिना किसी फ़ीस के पैसे लेने वाला UPI QR कोड बनाएं।'],
+          'mod-vault': ['🛡️ डॉक्यूमेंट और वीज़ा एक्सपायरी वॉल्ट', '100% आपके फ़ोन में सुरक्षित। इक़ामा, पासपोर्ट और वीज़ा की तारीख़ खत्म होने से पहले अलर्ट पाएं।'],
+          'mod-kb': ['🖼️ स्मार्ट KB फोटो साइज़ कम करें', 'वीज़ा और सरकारी फ़ॉर्म के लिए किसी भी बड़ी फोटो को बिना इंटरनेट 100KB से कम करें।'],
+          'mod-wealth': ['💰 सैलरी और बचत प्लानर', '50-30-20 बजट नियम और रियाल/दिरहम से घर पैसे भेजने का तुरंत हिसाब।'],
+          'mod-letter': ['✍️ ऑफ़िशियल एप्लीकेशन और लेटर AI', 'छुट्टी, रुकी हुई सैलरी, इस्तीफ़ा या NOC के लिए 1 क्लिक में लेटर तैयार करें और WhatsApp पर भेजें।'],
+          'mod-med': ['💊 सस्ती और असली दवाई AI (जेनेरिक खोजक)', 'महंगी दवाई का असली फ़ॉर्मूला (Salt), सस्ती जन औषधि / जेनेरिक दवाई और असली-नक़ली की पहचान जानें।']
+        },
+        extra: {
+          btnSpeakMeTitle: '🎙️ मैं बोलूँगा (Hindi)', btnSpeakMeSub: 'हिंदी ➔ अरबी/इंग्लिश बोलेगा',
+          btnSpeakOtherTitle: '🗣️ सामने वाला बोलेगा', btnSpeakOtherSub: 'अरबी/इंग्लिश ➔ हिंदी समझाएगा',
+          manualPh: 'या यहाँ कुछ भी लिखें (हिंदी, अरबी या इंग्लिश)...',
+          medPh: 'दवाई का नाम लिखें (जैसे: Pan-D, Augmentin, Dolo)...',
+          medMic: '🎙️ दवाई का नाम बोलकर खोजें'
+        }
+      },
+      ar: {
+        dir: 'rtl', nav8: 'مترجم فوري', nav9: 'طوارئ SOS', nav1: 'رفيقك AI', nav2: 'السيرة', nav3: 'بطاقة QR', nav4: 'الوثائق', nav5: 'ضغط الصور', nav6: 'الراتب', nav7: 'الخطابات',
+        nav10: '💊 الدواء البديل الرخيص والأصلي AI',
+        title: 'رفيقك — دليلك الذكي الأمين', desc: 'اسأل عن التجارة، توفير الراتب، أو الأمان القانوني — اكتب أو تحدث.',
+        biz: '💡 مشروع بدون ديون', sal: '💰 توفير الراتب', leg: '⚖️ الأمان القانوني', job: '🚀 وظيفة أفضل',
+        ask: 'احصل على توجيه فوري', mic: 'تحدث بسؤالك',
+        cards: {
+          'mod-trans': ['🌍 المترجم الصوتي الفوري ثنائي الاتجاه 2036', 'تحدث بلغتك وسينطق التطبيق الترجمة للطرف الآخر فوراً، ويترجم رده إليك!'],
+          'mod-sos': ['🆘 طوارئ GPS وأرقام المساعدة الدولية', 'أرسل موقعك المباشر لعائلتك بلمسة واحدة + أرقام الشرطة والإسعاف والسفارة لبلدك.'],
+          'mod-cv': ['📄 صانع السيرة الذاتية الاحترافية', 'أنشئ سيرة ذاتية دولية في 30 ثانية واحفظها بصيغة PDF مجاناً.'],
+          'mod-qr': ['🪪 بطاقة الهوية الرقمية ورمز الدفع QR', 'أنشئ بطاقة تواصل قابلة للمسح أو رمز دفع مباشر مجاناً.'],
+          'mod-vault': ['🛡️ خزنة الوثائق وتنبيه انتهاء الإقامة', 'خصوصية 100% على هاتفك. تابع تواريخ انتهاء الإقامة والجواز والتأشيرة تلقائياً.'],
+          'mod-kb': ['🖼️ ضاغط الصور الذكي للنماذج الحكومية', 'قلل حجم أي صورة أو مستند إلى أقل من 100 كيلوبايت بدون إنترنت.'],
+          'mod-wealth': ['💰 مخطط الراتب والادخار الذكي', 'تقسيم الميزانية 50-30-20 وحساب تحويل العملات لبلدك فوراً.'],
+          'mod-letter': ['✍️ كاتب الخطابات والطلبات الرسمية AI', 'أنشئ طلبات الإجازة أو صرف الراتب أو الاستقالة بنقرة واحدة وأرسلها عبر واتساب.'],
+          'mod-med': ['💊 الدواء البديل الرخيص وفحص الأصالة AI', 'اعرف المادة الفعالة للدواء والبديل الأرخص وطريقة التحقق من أن الدواء أصلي.']
+        },
+        extra: {
+          btnSpeakMeTitle: '🎙️ أنا سأتحدث', btnSpeakMeSub: 'ينطق الترجمة للطرف الآخر',
+          btnSpeakOtherTitle: '🗣️ الطرف الآخر يتحدث', btnSpeakOtherSub: 'يترجم رده إليك فوراً',
+          manualPh: 'أو اكتب أي شيء هنا بالعربية أو الإنجليزية أو الهندية...',
+          medPh: 'اكتب اسم الدواء هنا...',
+          medMic: '🎙️ انطق اسم الدواء'
+        }
+      }
+    };
+
+    function setLang(lang, btn) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const t = uiText[lang];
+      document.documentElement.dir = t.dir;
+      for (let i = 1; i <= 10; i++) {
+        if (document.getElementById('nav-' + i)) document.getElementById('nav-' + i).innerText = t['nav' + i];
+      }
+      document.getElementById('t-title').innerText = t.title;
+      document.getElementById('t-desc').innerText = t.desc;
+      document.getElementById('c-biz').innerText = t.biz;
+      document.getElementById('c-sal').innerText = t.sal;
+      document.getElementById('c-leg').innerText = t.leg;
+      document.getElementById('c-job').innerText = t.job;
+      document.getElementById('t-btn-ask').innerText = t.ask;
+      document.getElementById('t-btn-mic').innerText = t.mic;
+
+      Object.keys(t.cards).forEach(modId => {
+        const sec = document.getElementById(modId);
+        if (sec) {
+          const titleEl = sec.querySelector('.card-title');
+          const descEl = sec.querySelector('.card-desc');
+          if (titleEl) titleEl.innerText = t.cards[modId][0];
+          if (descEl) descEl.innerText = t.cards[modId][1];
+        }
+      });
+
+      const bMe = document.getElementById('btnSpeakMe');
+      const bOt = document.getElementById('btnSpeakOther');
+      if (bMe) {
+        bMe.querySelector('div:nth-child(2)').innerText = t.extra.btnSpeakMeTitle;
+        bMe.querySelector('div:nth-child(3)').innerText = t.extra.btnSpeakMeSub;
+      }
+      if (bOt) {
+        bOt.querySelector('div:nth-child(2)').innerText = t.extra.btnSpeakOtherTitle;
+        bOt.querySelector('div:nth-child(3)').innerText = t.extra.btnSpeakOtherSub;
+      }
+      const manIn = document.getElementById('manualTransInput');
+      if (manIn) manIn.placeholder = t.extra.manualPh;
+      const medIn = document.getElementById('medSearchInput');
+      if (medIn) medIn.placeholder = t.extra.medPh;
+      const medMic = document.getElementById('medMicBtn');
+      if (medMic) medMic.innerText = t.extra.medMic;
+       const lblTL = document.getElementById('lblTargetLang');
+      const lblQP = document.getElementById('lblQuickPhrases');
+      const phMap = {
+        en: ['Target Language:', '⚡ 1-Tap Emergency & Work Phrases (Works Offline):', '💰 Need Salary', '🏥 Hospital / Pain', '🛡️ Lost Iqama / ID', '🔧 Work Completed', '🛒 Price / Discount'],
+        hi: ['सामने वाले की भाषा चुनें:', '⚡ 1-टैप ज़रूरी वाक्य (बिना इंटरनेट भी चलेंगे):', '💰 सैलरी चाहिए', '🏥 अस्पताल / दर्द', '🛡️ इक़ामा खो गया', '🔧 काम पूरा हो गया', '🛒 कीमत / डिस्काउंट'],
+        ar: ['اختر لغة الطرف الآخر:', '⚡ عبارات الطوارئ والعمل السريعة (تعمل بدون إنترنت):', '💰 أحتاج راتبي', '🏥 مستشفى / ألم', '🛡️ فقدت الإقامة', '🔧 تم إنجاز العمل', '🛒 السعر / خصم']
+      };
+      const pList = phMap[lang];
+      if (lblTL) lblTL.innerText = pList[0];
+      if (lblQP) lblQP.innerText = pList[1];
+      ['ph-sal', 'ph-hos', 'ph-pol', 'ph-wrk', 'ph-shp'].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = pList[idx + 2];
+      });
+           }
+    
+
+    const countryData = {
+      KSA: [
+        { title: '🇸🇦 KSA Labor & Salary Helpline (HRSD)', sub: 'Official Ministry Support for Unpaid Salary', num: '19911' },
+        { title: '🇮🇳 Indian Embassy Help (PBSK)', sub: '24x7 Toll-Free Worker Assistance', num: '8002471234' },
+        { title: '🚓 Saudi Unified Security Center', sub: 'Police & Security Assistance', num: '911' },
+        { title: '🚑 Saudi Red Crescent Medical', sub: '24x7 Medical Assistance', num: '997' },
+        { title: '⚖️ National Society for Human Rights', sub: 'Legal & Human Rights Guidance', num: '+966112102222' }
+      ],
+      IND: [
+        { title: '🇮🇳 National Unified Helpline', sub: 'Police, Fire & Medical Support', num: '112' },
+        { title: '🚑 National Ambulance Service', sub: '24x7 Free Medical Transport', num: '108' },
+        { title: '⚖️ National Human Rights (NHRC)', sub: 'Human Rights & Legal Helpline', num: '14433' },
+        { title: '👩 Women & Family Helpline', sub: '24x7 Toll-Free Support', num: '181' }
+      ],
+      UAE: [
+        { title: '🇦🇪 UAE Labor Ministry (MOHRE)', sub: 'Salary & Work Contract Support', num: '80060' },
+        { title: '🇮🇳 Indian Embassy / Consulate (PBSK)', sub: '24x7 Toll-Free Worker Support', num: '80046342' },
+        { title: '🚓 UAE Police Assistance', sub: '24x7 Security Helpline', num: '999' },
+        { title: '🚑 UAE Ambulance Service', sub: '24x7 Medical Support', num: '998' }
+      ],
+      QAT: [
+        { title: '🇶🇦 Qatar Labor Helpline (MADLSA)', sub: 'Worker Rights & Salary Support', num: '16008' },
+        { title: '🚓 Qatar Police & Ambulance', sub: '24x7 Unified Helpline', num: '999' }
+      ],
+      KWT: [
+        { title: '🇰🇼 Kuwait Labor Authority (PAM)', sub: 'Worker Rights & Contract Help', num: '128' },
+        { title: '🚓 Kuwait Unified Helpline', sub: 'Police & Medical Support', num: '112' }
+      ],
+      GLOBAL: [
+        { title: '🌐 International Standard Helpline', sub: 'Works on GSM mobile networks worldwide', num: '112' }
+      ]
+    };
+
+    function updateCountryHelplines() {
+      const code = document.getElementById('sosCountrySelect').value;
+      localStorage.setItem('a1_country', code);
+      const list = document.getElementById('dynamicHelplineList');
+      const items = countryData[code] || countryData.GLOBAL;
+      list.innerHTML = items.map(item => `
+        <div class="help-item">
+          <div>
+            <div style="font-weight:700; font-size:14px;">${item.title}</div>
+            <div style="font-size:11px; color:#94A3B8;">${item.sub}</div>
+          </div>
+          <a href="tel:${item.num}" class="call-pill">📞 ${item.num}</a>
+        </div>
+      `).join('');
+    }
+
+    let lastBridgeText = '';
+    let lastBridgeLang = 'ar';
+
+    async function performLiveTranslation(text, sourceLang, targetLang) {
+      const box = document.getElementById('liveBridgeBox');
+      const heardEl = document.getElementById('bridgeHeardText');
+      const outEl = document.getElementById('bridgeOutText');
+      box.style.display = 'block';
+      heardEl.innerText = text;
+      outEl.innerText = '⏳ Translating...';
+            let translated = '';
+
+      if (typeof AWAAMONE_GEMINI_KEY !== 'undefined' && AWAAMONE_GEMINI_KEY.trim() !== '') {
+        try {
+          const langNames = { hi: 'Hindi', ar: 'Saudi/Gulf Arabic', en: 'English' };
+          const gUrl = 'https://' + 'generativelanguage.' + 'googleapis.com' + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(AWAAMONE_GEMINI_KEY.trim());
+          const gRes = await fetch(gUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Translate accurately and politely from ${langNames[sourceLang] || sourceLang} to ${langNames[targetLang] || targetLang}. Output ONLY the translated text without quotes or explanation: ${text}` }] }]
+            })
+          });
+          const gData = await gRes.json();
+          if (gData && gData.candidates && gData.candidates[0] && gData.candidates[0].content) {
+            translated = gData.candidates[0].content.parts[0].text.trim();
+          }
+        } catch (e) {}
+      }
+
+      if (!translated) {
+        try {
+          const u1 = 'https://' + 'api.' + 'mymemory.' + 'translated.net' + '/get?q=' + encodeURIComponent(text) + '&langpair=' + sourceLang + '|' + targetLang;
+          const r1 = await fetch(u1);
+          const d1 = await r1.json();
+          if (d1 && d1.responseData && d1.responseData.translatedText && d1.responseStatus === 200) {
+            translated = d1.responseData.translatedText;
+          }
+        } catch (e) {}
+      }
+
+      if (!translated) {
+        try {
+          const u2 = 'https://' + 'lingva.' + 'ml' + '/api/v1/' + sourceLang + '/' + targetLang + '/' + encodeURIComponent(text);
+          const r2 = await fetch(u2);
+          const d2 = await r2.json();
+          if (d2 && d2.translation) translated = d2.translation;
+        } catch (e) {}
+      }
+
+
+      if (translated) {
+        outEl.innerText = translated;
+        outEl.style.direction = targetLang === 'ar' ? 'rtl' : 'ltr';
+        lastBridgeText = translated;
+        lastBridgeLang = targetLang;
+        speakTextDirect(translated, targetLang);
+      } else {
+        outEl.innerText = text + ' (Offline: नीचे दिए 1-Tap बटन दबाएं)';
+      }
+    }
+
+    function liveTwoWayBridge(speaker) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return alert('Voice recognition works best in Google Chrome on Android.');
+      const targetOther = document.getElementById('targetBridgeLang').value;
+      const recognition = new SpeechRecognition();
+      const btn = speaker === 'me' ? document.getElementById('btnSpeakMe') : document.getElementById('btnSpeakOther');
+      const sourceLang = speaker === 'me' ? 'hi' : targetOther;
+      const targetLang = speaker === 'me' ? targetOther : 'hi';
+      recognition.lang = sourceLang === 'hi' ? 'hi-IN' : (sourceLang === 'ar' ? 'ar-SA' : 'en-US');
+      btn.classList.add('listening-pulse');
+      recognition.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        btn.classList.remove('listening-pulse');
+        performLiveTranslation(spoken, sourceLang, targetLang);
+      };
+      recognition.onerror = () => btn.classList.remove('listening-pulse');
+      recognition.onend = () => btn.classList.remove('listening-pulse');
+      recognition.start();
+    }
+
+    function translateManualText() {
+      const txt = document.getElementById('manualTransInput').value.trim();
+      if (!txt) return;
+      const targetOther = document.getElementById('targetBridgeLang').value;
+      const isArabic = /[\u0600-\u06FF]/.test(txt);
+      const isHindi = /[\u0900-\u097F]/.test(txt);
+      if (isArabic) performLiveTranslation(txt, 'ar', 'hi');
+      else if (isHindi) performLiveTranslation(txt, 'hi', targetOther);
+      else performLiveTranslation(txt, 'en', 'hi');
+    }
+
+    function speakTextDirect(text, langCode) {
+      if (!text || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = langCode === 'hi' ? 'hi-IN' : (langCode === 'ar' ? 'ar-SA' : 'en-US');
+      window.speechSynthesis.speak(u);
+    }
+
+    function replayBridgeAudio() {
+      speakTextDirect(lastBridgeText, lastBridgeLang);
+    }
+
+    const phrases = {
+      salary: { hi: 'जनाब, मेरी सैलरी भेज दीजिए, घर पर ज़रूरत है।', ar: 'لو سمحت يا مدير، حول راتبي، أهلي محتاجين الفلوس ضروري' },
+      hospital: { hi: 'मुझे बहुत दर्द / बुखार है, डॉक्टर के पास जाना है।', ar: 'عندي ألم شديد وحرارة، لازم أروح المستشفى ضروري' },
+      police: { hi: 'मेरा इक़ामा / पासपोर्ट खो गया है, कृपया मदद करें।', ar: 'ضاعت إقامتي أو جوازي، لو سمحت ساعدني' },
+      work: { hi: 'काम पूरा हो गया है, कृपया चेक कर लीजिए।', ar: 'الشغل خلص بالكامل، تفضل شوفه' },
+      shop: { hi: 'इसकी असली कीमत क्या है? थोड़ा कम कर दीजिए।', ar: 'كم السعر النهائي؟ لو سمحت سوي خصم شوية' }
+    };
+
+    function showPhrase(key) {
+      const p = phrases[key];
+      const box = document.getElementById('liveBridgeBox');
+      box.style.display = 'block';
+      document.getElementById('bridgeHeardText').innerText = p.hi;
+      const outEl = document.getElementById('bridgeOutText');
+      outEl.innerText = p.ar;
+      outEl.style.direction = 'rtl';
+      lastBridgeText = p.ar;
+      lastBridgeLang = 'ar';
+      speakTextDirect(p.ar, 'ar');
+    }
+    // 2. SOS LIVE GPS & WHATSAPP SHARE
+    function saveSOSPhone() {
+      localStorage.setItem('a1_sos_phone', document.getElementById('sosFamilyPhone').value.trim());
+    }
+
+    function triggerLiveGPS_SOS() {
+      const statusEl = document.getElementById('sosStatusText');
+      const rawPhone = document.getElementById('sosFamilyPhone').value.replace(/[^0-9]/g, '');
+      if (!navigator.geolocation) {
+        statusEl.innerText = 'GPS not supported on this browser.';
+        return;
+      }
+      statusEl.innerText = '⏳ Fetching your exact GPS location...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const mapLink = 'https://' + 'www.google.' + 'com/maps?q=' + lat + ',' + lng;
+          const msg = '🆘 EMERGENCY! Please help me. Here is my exact live GPS location:\n' + mapLink;
+          statusEl.innerText = '✅ Location found! Opening WhatsApp...';
+          const waUrl = rawPhone
+            ? 'https://' + 'api.' + 'whatsapp.com' + '/send?phone=' + rawPhone + '&text=' + encodeURIComponent(msg)
+            : 'https://' + 'api.' + 'whatsapp.com' + '/send?text=' + encodeURIComponent(msg);
+          window.open(waUrl, '_blank');
+        },
+        () => {
+          statusEl.innerText = '⚠️ Please turn ON Location (GPS) on your phone and allow permission.';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    // 3. SAATHI AI
+    const knowledge = {
+      business: {
+        en: "✅ ZERO-DEBT BUSINESS PLAN:\n1. Never take interest-based loans at the start.\n2. Start with skills requiring zero stock: mobile repair, AC/electrical work, tiffin service, or digital service center.\n3. Get your first 5 paying customers before renting any shop.",
+        hi: "✅ बिना कर्ज़ के बिज़नेस शुरू करने का पक्का तरीका:\n1. शुरुआत में कभी भी ब्याज पर कर्ज़ न लें।\n2. बिना सामान खरीदे हुनर से शुरू करें: मोबाइल रिपेयर, AC/इलेक्ट्रिकल काम, टिफ़िन सेवा या ऑनलाइन जनसेवा केंद्र।\n3. दुकान किराए पर लेने से पहले अपने 5 पक्के ग्राहक बनाएं।",
+        ar: "✅ خطة مشروع بدون ديون:\n1. لا تأخذ قروضاً بفوائد في البداية.\n2. ابدأ بالخدمات التي لا تحتاج رأس مال كبير: صيانة الجوالات أو التكييف.\n3. احصل على أول 5 عملاء دائمين قبل استئجار محل."
+      },
+      salary: {
+        en: "✅ GOLDEN SALARY SAVING RULE (50-30-20):\n1. Transfer 20% to a separate locked savings account FIRST on salary day.\n2. Keep room rent, food, and bills under 50%.\n3. Keep 3 months of emergency cash safely aside.",
+        hi: "✅ सैलरी बचाने का पक्का नियम (50-30-20):\n1. सैलरी आते ही सबसे पहले 20% हिस्सा अलग बचत खाते में डाल दें।\n2. खाना, कमरा और बिल का खर्च 50% से कम रखें।\n3. 3 महीने की सैलरी के बराबर इमरजेंसी फंड अलग सुरक्षित रखें।",
+        ar: "✅ القاعدة الذهبية لتوفير الراتب (50-30-20):\n1. حوّل 20% فوراً لحساب توفير منفصل يوم نزول الراتب.\n2. اجعل السكن والطعام أقل من 50%.\n3. احتفظ بمبلغ طوارئ يكفي لـ 3 أشهر."
+      },
+      legal: {
+        en: "✅ LEGAL SAFETY CHECKLIST:\n1. Keep clear digital copies of your Passport, Visa, and ID in your phone/email.\n2. Always keep a written signed job contract.\n3. Take salary via bank transfer or signed receipt.\n4. Verify status only on official government portals (Qiwa / Absher).",
+        hi: "✅ कानूनी सुरक्षा के 4 ज़रूरी नियम:\n1. अपने पासपोर्ट, वीज़ा और आईडी की साफ़ फोटो फ़ोन और ईमेल में सुरक्षित रखें।\n2. हमेशा लिखित और साइन किया हुआ कॉन्ट्रैक्ट अपने पास रखें।\n3. सैलरी बैंक खाते में लें या लिखित रसीद लें।\n4. वीज़ा/कॉन्ट्रैक्ट की जाँच हमेशा असली सरकारी ऐप (Qiwa / Absher) पर करें।",
+        ar: "✅ قائمة الأمان القانوني:\n1. احتفظ بنسخة رقمية من جواز سفرك وهويتك وعقد عملك.\n2. تأكد من توثيق عقدك رسمياً.\n3. استلم راتبك عبر التحويل البنكي الرسمي.\n4. تحقق من وضعك عبر المنصات الرسمية فقط (قوى وأبشر)."
+      },
+      job: {
+        en: "✅ HOW TO GET A BETTER JOB:\n1. Upgrade 1 practical skill (Computer/Excel, Driving License, Safety/Technical trade).\n2. Use the 'CV Maker' tab in this app to build a clean 1-page resume.\n3. Apply directly to company HR—avoid fake agents.",
+        hi: "✅ बेहतर नौकरी पाने के 3 पक्के कदम:\n1. एक नया हुनर सीखें (कंप्यूटर/Excel, ड्राइविंग लाइसेंस, या सेफ्टी/टेक्निकल काम)।\n2. इसी ऐप के 'CV मेकर' से साफ़-सुथरा 1 पेज का बायोडाटा बनाएं।\n3. फ़र्ज़ी एजेंटों से बचें और सीधे कंपनी के HR में आवेदन करें।",
+        ar: "✅ خطوات الحصول على وظيفة أفضل:\n1. طور مهارة عملية (الكمبيوتر، رخصة القيادة، أو شهادة مهنية).\n2. استخدم قسم 'السيرة' لإنشاء سيرة احترافية.\n3. قدم مباشرة للشركات وتجنب الوسطاء الوهميين."
+      },
+      passport: {
+        en: "✅ PASSPORT & IQAMA PROTECTION:\n1. Holding a worker's passport without consent is against labor law in Saudi Arabia & UAE.\n2. Check your Iqama & contract status anytime on Absher / Qiwa.\n3. If stuck or unpaid, call HRSD (19911) or Indian Embassy PBSK (8002471234) from the SOS tab.",
+        hi: "✅ पासपोर्ट और इक़ामा सुरक्षा नियम:\n1. सऊदी अरब और UAE के श्रम कानून के अनुसार कोई भी कंपनी मज़दूर की मर्ज़ी के बिना उसका पासपोर्ट ज़ब्त नहीं कर सकती।\n2. अपने इक़ामा और कॉन्ट्रैक्ट की स्थिति हमेशा Absher या Qiwa ऐप पर खुद चेक करें।\n3. पासपोर्ट या सैलरी फंसने पर SOS टैब से HRSD (19911) या भारतीय दूतावास (8002471234) पर तुरंत कॉल करें।",
+        ar: "✅ حماية الجواز والإقامة:\n1. احتجاز جواز سفر العامل دون موافقته مخالف لنظام العمل.\n2. تحقق من إقامتك وعقدك عبر أبشر وقوى.\n3. عند الحاجة للمساعدة اتصل على 19911 من قسم الطوارئ."
+      }
+    };
+
+    function showAnswer(text) {
+      const box = document.getElementById('aiOutputBox');
+      document.getElementById('aiAnswerText').innerText = text;
+      box.style.display = 'block';
+    }
+    function quickAsk(topic) { showAnswer(knowledge[topic][currentLang]); }
+
+    function generateGuidance() {
+      const q = document.getElementById('userQuery').value.trim().toLowerCase();
+      if (!q) return;
+      if (q.includes('business') || q.includes('बिज़नेस') || q.includes('مشروع')) quickAsk('business');
+      else if (q.includes('salary') || q.includes('सैलरी') || q.includes('راتب')) quickAsk('salary');
+      else if (q.includes('passport') || q.includes('iqama') || q.includes('पासपोर्ट') || q.includes('इक़ामा') || q.includes('جواز')) quickAsk('passport');
+      else if (q.includes('legal') || q.includes('कानून') || q.includes('قانون')) quickAsk('legal');
+      else quickAsk('job');
+    }
+
+    function startVoiceInput(targetId, callback) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return alert('Voice supported in Chrome/Android.');
+      const recognition = new SpeechRecognition();
+      recognition.lang = currentLang === 'hi' ? 'hi-IN' : (currentLang === 'ar' ? 'ar-SA' : 'en-US');
+      const micBtn = document.getElementById('micBtn');
+      micBtn.classList.add('listening-pulse');
+      recognition.onresult = (e) => {
+        document.getElementById(targetId).value = e.results[0][0].transcript;
+        micBtn.classList.remove('listening-pulse');
+        if (callback) callback();
+      };
+      recognition.onerror = () => micBtn.classList.remove('listening-pulse');
+      recognition.start();
+    }
+
+    function readAloud(elId, langCode) {
+      const text = document.getElementById(elId).innerText;
+      speakTextDirect(text, langCode || currentLang);
+    }
+
+    // 4. CV MAKER
+    function saveDraft() {
+      const data = {
+        name: document.getElementById('cvName').value,
+        role: document.getElementById('cvRole').value,
+        phone: document.getElementById('cvPhone').value,
+        exp: document.getElementById('cvExp').value,
+        skills: document.getElementById('cvSkills').value
+      };
+      localStorage.setItem('a1_cv_draft', JSON.stringify(data));
+    }
+
+    function loadDraft() {
+      const saved = localStorage.getItem('a1_cv_draft');
+      if (!saved) return;
+      const d = JSON.parse(saved);
+      document.getElementById('cvName').value = d.name || '';
+      document.getElementById('cvRole').value = d.role || '';
+      document.getElementById('cvPhone').value = d.phone || '';
+      document.getElementById('cvExp').value = d.exp || '';
+      document.getElementById('cvSkills').value = d.skills || '';
+    }
+
+    function buildCV() {
+      const name = document.getElementById('cvName').value.trim();
+      const role = document.getElementById('cvRole').value.trim();
+      const phone = document.getElementById('cvPhone').value.trim();
+      const exp = document.getElementById('cvExp').value.trim();
+      const skills = document.getElementById('cvSkills').value.trim();
+      if (!name || !phone) return alert('Please enter Name and Phone!');
+      document.getElementById('outName').innerText = name;
+      document.getElementById('outRole').innerText = role || 'Skilled Professional';
+      document.getElementById('outPhone').innerText = phone;
+      document.getElementById('outExp').innerText = exp || 'Dedicated, honest, and hardworking professional ready for immediate joining.';
+      document.getElementById('outSkills').innerText = skills || 'Teamwork, Time Management, Safety Compliance';
+      const box = document.getElementById('cvPreviewBox');
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 5. QR & UPI GENERATOR
+    function toggleQRFields() {
+      const mode = document.getElementById('qrMode').value;
+      document.getElementById('qrWorkGroup').style.display = mode === 'contact' ? 'block' : 'none';
+      document.getElementById('qrPhoneGroup').style.display = mode === 'contact' ? 'block' : 'none';
+      document.getElementById('qrUpiGroup').style.display = mode === 'upi' ? 'block' : 'none';
+    }
+
+    function generateQRCard() {
+      const mode = document.getElementById('qrMode').value;
+      const name = document.getElementById('qrName').value.trim();
+      if (!name) return alert('Please enter your Name or Shop Name!');
+      let qrPayload = '';
+      if (mode === 'upi') {
+        const upi = document.getElementById('qrUpiId').value.trim();
+        if (!upi || !upi.includes('@')) return alert('Please enter a valid UPI ID (e.g. name@oksbi)');
+        qrPayload = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent(name) + '&cu=INR';
+        document.getElementById('qrBadgeTop').innerText = 'SCAN & PAY VIA ANY UPI APP';
+        document.getElementById('cardShowName').innerText = name;
+        document.getElementById('cardShowWork').innerText = 'Zero-Fee Direct Bank Payment';
+        document.getElementById('cardShowPhone').innerText = 'UPI ID: ' + upi;
+      } else {
+        const work = document.getElementById('qrWork').value.trim();
+        const phone = document.getElementById('qrPhone').value.trim();
+        if (!phone) return alert('Please enter Mobile number!');
+        qrPayload = 'BEGIN:VCARD\nVERSION:3.0\nFN:' + name + '\nTITLE:' + work + '\nTEL:' + phone + '\nEND:VCARD';
+        document.getElementById('qrBadgeTop').innerText = 'AWAAMONE VERIFIED DIGITAL ID';
+        document.getElementById('cardShowName').innerText = name;
+        document.getElementById('cardShowWork').innerText = work || 'Verified Service Provider';
+        document.getElementById('cardShowPhone').innerText = '📞 ' + phone;
+      }
+      const qrImg = document.getElementById('qrImage');
+      qrImg.style.display = 'block';
+      qrImg.src = 'https://' + 'api.' + 'qrserver.com' + '/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(qrPayload);
+      const card = document.getElementById('qrCardPreview');
+      card.style.display = 'block';
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 6. DOC VAULT & BACKUP
+    function addVaultDoc() {
+      const type = document.getElementById('docType').value;
+      const num = document.getElementById('docNum').value.trim();
+      const expiry = document.getElementById('docExpiry').value;
+      if (!expiry) return alert('Please select Expiry Date!');
+      const docs = JSON.parse(localStorage.getItem('a1_vault_docs') || '[]');
+      docs.push({ id: Date.now(), type, num, expiry });
+      localStorage.setItem('a1_vault_docs', JSON.stringify(docs));
+      document.getElementById('docNum').value = '';
+      renderVault();
+    }
+
+    function deleteVaultDoc(id) {
+      let docs = JSON.parse(localStorage.getItem('a1_vault_docs') || '[]');
+      docs = docs.filter(d => d.id !== id);
+      localStorage.setItem('a1_vault_docs', JSON.stringify(docs));
+      renderVault();
+    }
+
+    function renderVault() {
+      const list = document.getElementById('vaultList');
+      const docs = JSON.parse(localStorage.getItem('a1_vault_docs') || '[]');
+      if (docs.length === 0) {
+        list.innerHTML = '<p style="font-size:12px; color:#94A3B8; text-align:center;">No documents saved yet.</p>';
+        return;
+      }
+      const today = new Date();
+      list.innerHTML = docs.map(d => {
+        const expDate = new Date(d.expiry);
+        const diffDays = Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+        let badge = `<span class="badge-safe">${diffDays} Days Left</span>`;
+        if (diffDays < 0) badge = `<span class="badge-danger">EXPIRED!</span>`;
+        else if (diffDays <= 30) badge = `<span class="badge-warn">${diffDays} Days Left</span>`;
+        return `
+          <div class="vault-item">
+            <div>
+              <div style="font-weight:700; font-size:14px;">${d.type} ${d.num ? '(' + d.num + ')' : ''}</div>
+              <div style="font-size:12px; color:#94A3B8;">Expiry: ${d.expiry}</div>
+            </div>
+            <div style="display:flex; align-items:center;">${badge}<button class="del-btn" onclick="deleteVaultDoc(${d.id})">✕</button></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportBackup() {
+      const data = localStorage.getItem('a1_vault_docs') || '[]';
+      const blob = new Blob([data], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'AWAAMONE_Vault_Backup.json';
+      a.click();
+    }
+
+    // 7. KB REDUCER
+    function processKBImage() {
+      const fileInput = document.getElementById('kbInput');
+      if (!fileInput.files || !fileInput.files[0]) return;
+      const file = fileInput.files[0];
+      const origKB = (file.size / 1024).toFixed(1);
+      const quality = parseFloat(document.getElementById('kbQuality').value);
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 1000;
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          const newKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+          document.getElementById('kbStats').innerText = `✅ Compressed: ${origKB} KB ➔ ${newKB} KB`;
+          document.getElementById('kbPreviewImg').src = dataUrl;
+          document.getElementById('kbDownloadLink').href = dataUrl;
+          document.getElementById('kbResultBox').style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 8. SALARY PLANNER
+    function calcSalary() {
+      const amt = parseFloat(document.getElementById('salAmount').value);
+      const box = document.getElementById('salaryResultBox');
+      if (!amt || amt <= 0) { box.style.display = 'none'; return; }
+      const [pair, rateStr] = document.getElementById('salPair').value.split('|');
+      const rate = parseFloat(rateStr);
+      const [fromCur, toCur] = pair.split('_');
+      const needs = Math.round(amt * 0.50);
+      const home = Math.round(amt * 0.30);
+      const save = Math.round(amt * 0.20);
+      document.getElementById('valNeeds').innerText = `${needs} ${fromCur}`;
+      document.getElementById('valHome').innerText = `${home} ${fromCur}`;
+      document.getElementById('valSave').innerText = `${save} ${fromCur}`;
+      if (fromCur !== toCur) {
+        const homeConverted = Math.round(home * rate).toLocaleString();
+        const saveConverted = Math.round(save * rate).toLocaleString();
+        document.getElementById('remitEstimate').innerText = `🏠 Home Remittance (30%): ≈ ${homeConverted} ${toCur} | 🔒 Monthly Savings (20%): ≈ ${saveConverted} ${toCur}`;
+      } else {
+        document.getElementById('remitEstimate').innerText = `🔒 Yearly Guaranteed Savings: ${(save * 12).toLocaleString()} ${fromCur}`;
+      }
+      box.style.display = 'block';
+    }
+
+    // 9. LETTER AI & WHATSAPP SHARE
+    function generateLetter() {
+      const type = document.getElementById('letterType').value;
+      const name = document.getElementById('letterName').value.trim() || '[Your Name]';
+      const comp = document.getElementById('letterCompany').value.trim() || '[Company / Manager Name]';
+      const dateStr = new Date().toLocaleDateString();
+      const templates = {
+        leave: `Date: ${dateStr}\nTo,\nThe HR Manager / Management,\n${comp}\n\nSubject: Application for Urgent / Annual Leave\n\nRespected Sir/Madam,\n\nI am writing to formally request leave from my duties due to urgent personal/family commitments. I will ensure all my assigned tasks are properly handed over before my departure and will resume work promptly on the agreed return date.\n\nKindly approve my leave request.\n\nSincerely,\n${name}`,
+        salary: `Date: ${dateStr}\nTo,\nThe Accounts & HR Department,\n${comp}\n\nSubject: Polite Request for Pending Salary Release\n\nRespected Sir/Madam,\n\nI would like to kindly bring to your attention that my monthly salary is currently pending. As I have urgent family financial responsibilities to fulfill, I humbly request you to process and release my dues at the earliest.\n\nThank you for your support and cooperation.\n\nSincerely,\n${name}`,
+        resign: `Date: ${dateStr}\nTo,\nThe Manager / HR Department,\n${comp}\n\nSubject: Resignation from Position\n\nRespected Sir/Madam,\n\nPlease accept this letter as formal notification that I am resigning from my position at ${comp}, as per my employment contract notice period. I am grateful for the opportunities and experience gained during my time here.\n\nKindly process my final settlement and experience certificate.\n\nSincerely,\n${name}`,
+        noc: `Date: ${dateStr}\nTo,\nThe HR Department,\n${comp}\n\nSubject: Request for No Objection Certificate (NOC) / Experience Letter\n\nRespected Sir/Madam,\n\nI kindly request you to issue me an official Experience Certificate / NOC stating my tenure and role at ${comp} for official documentation purposes.\n\nThank you for your kind assistance.\n\nSincerely,\n${name}`
+      };
+      const letterText = templates[type];
+      document.getElementById('letterOutputText').innerText = letterText;
+      document.getElementById('waLetterBtn').href = 'https://' + 'api.' + 'whatsapp.com' + '/send?text=' + encodeURIComponent(letterText);
+      const box = document.getElementById('letterResultBox');
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyLetter() {
+      const text = document.getElementById('letterOutputText').innerText;
+      navigator.clipboard.writeText(text);
+      alert('✅ Letter copied! You can now paste it on WhatsApp or Email.');
+    }
+
+    // 10. SASTI & ASLI DAWAI AI (GENERIC MEDICINE FINDER)
+    const medDatabase = {
+      augmentin: {
+        name: 'Augmentin 625 Duo (या महंगी एंटीबायोटिक)',
+        salt: 'Amoxicillin (500mg) + Clavulanic Acid (125mg)',
+        savings: '💰 बड़ी बचत: बाज़ार में ₹200+ का पत्ता, जन औषधि / जेनेरिक में सिर्फ़ ₹55–₹75 में वही फ़ॉर्मूला!',
+        ksa: '🇸🇦 सऊदी अरब जेनेरिक विकल्प: Amoclan / Julmentin / Klavox (SFDA बारकोड ज़रूर चेक करें)'
+      },
+      pan: {
+        name: 'Pan-D / Pantocid-DSR (गैस और एसिडिटी)',
+        salt: 'Pantoprazole (40mg) + Domperidone (30mg)',
+        savings: '💰 बड़ी बचत: बाज़ार में ₹190–₹240 का पत्ता, जन औषधि में सिर्फ़ ₹25–₹35 में वही फ़ॉर्मूला!',
+        ksa: '🇸🇦 सऊदी अरब जेनेरिक विकल्प: Pantoprazole 40mg Generic (फ़ार्मासिस्ट से साल्ट नाम पूछें)'
+      },
+      dolo: {
+        name: 'Dolo 650 / Calpol (बुखार और शरीर दर्द)',
+        salt: 'Paracetamol (650mg / 500mg)',
+        savings: '💰 बड़ी बचत: जन औषधि केंद्र पर 10–15 गोलियों का पत्ता मात्र ₹7–₹12 में उपलब्ध!',
+        ksa: '🇸🇦 सऊदी अरब जेनेरिक विकल्प: Fevadol / Panadol / Adol (साल्ट: Paracetamol)'
+      },
+      azithral: {
+        name: 'Azithral 500 (गला खराब और इन्फेक्शन)',
+        salt: 'Azithromycin (500mg)',
+        savings: '💰 बड़ी बचत: बाज़ार में ₹120–₹140, जन औषधि में सिर्फ़ ₹35–₹45 में वही 5 गोलियां!',
+        ksa: '🇸🇦 सऊदी अरब जेनेरिक विकल्प: Zomax / Azi-Once (साल्ट: Azithromycin 500mg)'
+      },
+      glycomet: {
+        name: 'Glycomet / शुगर की दवाई',
+        salt: 'Metformin Hydrochloride (500mg / 850mg)',
+        savings: '💰 बड़ी बचत: जन औषधि केंद्र पर 10 गोलियों का पत्ता सिर्फ़ ₹6–₹10 में!',
+        ksa: '🇸🇦 सऊदी अरब जेनेरिक विकल्प: Glucophage / Formit (साल्ट: Metformin)'
+      },
+      telma: {
+        name: 'Telma 40 / बीपी की दवाई',
+        salt: 'Telmisartan (40mg)',
+        savings: '💰 बड़ी बचत: बाज़ार में ₹220+, जन औषधि में सिर्फ़ ₹22–₹30 में वही फ़ॉर्मूला!',
+        ksa: '🇸🇦 सऊदी अरब जेनेरिक विकल्प: Micardis / Telmisartan Generic'
+      }
+    };
+
+    function showMedReport(title, salt, savings, ksa, rawQuery) {
+      const box = document.getElementById('medResultBox');
+      const out = document.getElementById('medOutputText');
+      const webBtn = document.getElementById('medLiveWebBtn');
+      out.innerText = `💊 दवाई: ${title}\n🧪 असली फ़ॉर्मूला (Salt): ${salt}\n\n${savings}\n${ksa}\n\n⚠️ सलाह: दवाई बदलते समय फ़ार्मासिस्ट या डॉक्टर को यह Salt Name ज़रूर दिखाएं।`;
+      const q = encodeURIComponent((rawQuery || title) + ' generic salt composition Jan Aushadhi price');
+      webBtn.href = 'https://' + 'www.google.' + 'com/search?q=' + q;
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function quickMed(key) {
+      const m = medDatabase[key];
+      if (m) showMedReport(m.name, m.salt, m.savings, m.ksa, m.name);
+    }
+
+    function searchGenericMed() {
+      const q = document.getElementById('medSearchInput').value.trim();
+      if (!q) return alert('कृपया दवाई का नाम लिखें!');
+      const low = q.toLowerCase();
+      if (low.includes('aug') || low.includes('amox')) return quickMed('augmentin');
+      if (low.includes('pan')) return quickMed('pan');
+      if (low.includes('dolo') || low.includes('calpol') || low.includes('para')) return quickMed('dolo');
+      if (low.includes('azith')) return quickMed('azithral');
+      if (low.includes('glyco') || low.includes('metfor') || low.includes('sugar')) return quickMed('glycomet');
+      if (low.includes('telma') || low.includes('telmi') || low.includes('bp')) return quickMed('telma');
+
+      showMedReport(
+        q,
+        'नीचे दिए Google बटन पर दबाकर इस दवाई का असली Salt/Composition देखें',
+        '💰 जन औषधि केंद्र पर वही Salt Name बताने से 60% से 85% तक पैसे बचते हैं।',
+        '🇸🇦 सऊदी अरब में फ़ार्मासिस्ट से इसी Salt का SFDA रजिस्टर्ड जेनेरिक विकल्प मांगें।',
+        q
+      );
+    }
+
+    function startMedVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return alert('Voice supported in Chrome/Android.');
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-IN';
+      const btn = document.getElementById('medMicBtn');
+      btn.classList.add('listening-pulse');
+      recognition.onresult = (e) => {
+        document.getElementById('medSearchInput').value = e.results[0][0].transcript;
+        btn.classList.remove('listening-pulse');
+        searchGenericMed();
+      };
+      recognition.onerror = () => btn.classList.remove('listening-pulse');
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
